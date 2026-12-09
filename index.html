@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EaziBazar | Swadesh Enterprise</title>
+<meta name="description" content="EaziBazar online grocery store">
+<style>
+:root{--green:#147d45;--dark:#173b2a;--bg:#f5f8f5;--line:#e3ebe5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#18251d}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:auto;padding:14px 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;color:var(--green)}.tag{font-size:12px;color:#617268}
+nav{display:flex;gap:10px;flex-wrap:wrap}a{color:var(--green);text-decoration:none;font-weight:600}
+nav a,.btn{padding:9px 12px;border-radius:9px;background:#edf6ef}
+.hero{background:linear-gradient(120deg,#e1f3e6,#f7fbf7);padding:34px 18px}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px;color:var(--dark)}.hero p{max-width:650px;line-height:1.7}
+.btn{display:inline-block;border:0;cursor:pointer;font-weight:700}.primary{background:var(--green);color:white}
+section{max-width:1100px;margin:24px auto;padding:0 18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+input,select{padding:11px;border:1px solid #cbd9cf;border-radius:9px;font:inherit;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.product,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}
+.pic{height:125px;border-radius:10px;background:#edf4ee;display:grid;place-items:center;font-size:48px}
+.product h3{margin:12px 0 5px}.muted{color:#64736a;font-size:13px}.price{font-weight:800;color:var(--green);margin:9px 0}
+.qty{width:68px}.cart-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+footer{background:#173b2a;color:white;margin-top:35px;padding:26px 18px}footer a{color:#d4f5dd}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.notice{background:#fff8df;border:1px solid #f0df9a;padding:12px;border-radius:10px;font-size:13px;line-height:1.6}
+@media(max-width:600px){.top{align-items:flex-start}.brand{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div><div class="brand">EaziBazar</div><div class="tag">Swadesh Enterprise · Online Grocery Store</div></div>
+ <nav><a href="#products">পণ্য</a><a href="#videos">ভিডিও</a><a href="#contact">যোগাযোগ</a><a href="#cart">কার্ট <span id="cartCount">0</span></a></nav>
+</div></header>
+<div class="hero"><div class="wrap">
+ <h1>আপনার নিত্যপ্রয়োজনীয় পণ্য, এখন অনলাইনে</h1>
+ <p>পণ্য বেছে নিন, কার্টে যোগ করুন এবং WhatsApp-এর মাধ্যমে অর্ডার পাঠান। অর্ডার নিশ্চিত করতে আমাদের টিম আপনার সঙ্গে যোগাযোগ করবে।</p>
+ <a class="btn primary" href="#products">কেনাকাটা শুরু করুন</a>
+</div></div>
+
+<section id="products">
+ <div class="section-head"><h2>আমাদের পণ্য</h2><input id="search" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()"></div>
+ <div class="notice">এটি প্রাথমিক দোকান সংস্করণ। নিচের নমুনা পণ্যের নাম, দাম ও ছবি আপনার আসল পণ্য দিয়ে বদলাতে হবে। দাম ও স্টক নিশ্চিত করে তারপর অর্ডার নেবেন।</div>
+ <div class="grid" id="productGrid" style="margin-top:14px"></div>
+</section>
+
+<section id="cart"><h2>আপনার কার্ট</h2><div class="panel">
+ <div id="cartItems" class="muted">এখনও কোনো পণ্য যোগ করা হয়নি।</div>
+ <div class="cart-row"><strong>মোট</strong><strong id="total">₹0</strong></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px">
+  <input id="customerName" placeholder="আপনার নাম">
+  <input id="customerPhone" placeholder="মোবাইল নম্বর" inputmode="tel">
+  <input id="customerAddress" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা">
+ </div>
+ <p class="muted">অর্ডার পাঠালে WhatsApp খুলবে। সেখানে মেসেজটি দেখে Send চাপুন।</p>
+ <button class="btn primary" onclick="checkout()">WhatsApp-এ অর্ডার পাঠান</button>
+</div></section>
+
+<section id="videos"><h2>পণ্যের ভিডিও</h2><div class="panel">
+ <p>আপনার YouTube ভিডিও এখানে দেখানো যাবে। নিচের VIDEO_ID বদলে নিজের ভিডিওর ID বসান।</p>
+ <div id="videoBox" class="muted">YouTube ভিডিও লিংক যোগ করা হয়নি।</div>
+</div></section>
+
+<section id="contact"><h2>আমাদের সঙ্গে যোগাযোগ</h2><div class="panel">
+ <p>ফোন / WhatsApp: <strong>7586962971</strong></p>
+ <div class="links">
+  <a class="btn" href="https://wa.me/917586962971" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="tel:+917586962971">ফোন করুন</a>
+  <a class="btn" id="messengerLink" href="#" target="_blank" rel="noopener">Messenger</a>
+  <a class="btn" id="facebookLink" href="#" target="_blank" rel="noopener">Facebook</a>
+  <a class="btn" id="instagramLink" href="#" target="_blank" rel="noopener">Instagram</a>
+  <a class="btn" id="telegramLink" href="#" target="_blank" rel="noopener">Telegram</a>
+  <a class="btn" id="youtubeLink" href="#" target="_blank" rel="noopener">YouTube</a>
+ </div>
+ <p class="muted">সোশ্যাল মিডিয়ার বাটনগুলো চালু করতে নিচের CONFIG অংশে আপনার আসল পেজ/প্রোফাইল লিংক বসান।</p>
+</div></section>
+<footer><div class="wrap"><strong>EaziBazar · Swadesh Enterprise</strong><p>অনলাইন অর্ডার ও গ্রাহক সহায়তা</p><small>© <span id="year"></span> EaziBazar</small></div></footer>
+
+<script>
+// CONFIG: নিজের আসল সোশ্যাল মিডিয়া URL এখানে বসান। ফাঁকা থাকলে বাটনটি নিষ্ক্রিয় থাকবে।
+const CONFIG = {
+ whatsapp: "917586962971",
+ messenger: "", // উদাহরণ: https://m.me/YourFacebookPageUsername
+ facebook: "",
+ instagram: "",
+ telegram: "",
+ youtube: "",
+ youtubeVideoId: "" // YouTube ভিডিওর URL-এর v= এর পরের অংশ
+};
+
+// নমুনা পণ্য: আপনার আসল পণ্যের নাম, দাম (প্রতি পিস/কেজি/প্যাকেট) ও স্টক দিয়ে বদলান।
+const PRODUCTS = [
+ {id:1,name:"চাল (নমুনা)",unit:"প্রতি কেজি",price:50,stock:20,emoji:"🍚"},
+ {id:2,name:"ডাল (নমুনা)",unit:"প্রতি কেজি",price:110,stock:15,emoji:"🫘"},
+ {id:3,name:"আলু (নমুনা)",unit:"প্রতি কেজি",price:30,stock:25,emoji:"🥔"},
+ {id:4,name:"পেঁয়াজ (নমুনা)",unit:"প্রতি কেজি",price:40,stock:18,emoji:"🧅"}
+];
+let cart = {};
+const money=n=>"₹"+Number(n).toFixed(2);
+function renderProducts(){
+ const q=(document.getElementById("search").value||"").toLowerCase();
+ document.getElementById("productGrid").innerHTML=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)).map(p=>
+ `<article class="product"><div class="pic">${p.emoji}</div><h3>${p.name}</h3><div class="muted">${p.unit} · স্টক: ${p.stock}</div><div class="price">${money(p.price)}</div><button class="btn primary" onclick="add(${p.id})" ${p.stock<1?"disabled":""}>কার্টে যোগ করুন</button></article>`
+ ).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";
+}
+function add(id){const p=PRODUCTS.find(x=>x.id===id);if((cart[id]||0)<p.stock)cart[id]=(cart[id]||0)+1;renderCart()}
+function removeItem(id){delete cart[id];renderCart()}
+function renderCart(){
+ let ids=Object.keys(cart);let total=0;
+ document.getElementById("cartCount").textContent=ids.reduce((a,id)=>a+cart[id],0);
+ document.getElementById("cartItems").innerHTML=ids.length?ids.map(id=>{let p=PRODUCTS.find(x=>x.id==id),sub=p.price*cart[id];total+=sub;return `<div class="cart-row"><span>${p.name} × ${cart[id]}</span><span>${money(sub)} <button onclick="removeItem(${id})">বাদ</button></span></div>`}).join(""):"এখনও কোনো পণ্য যোগ করা হয়নি।";
+ document.getElementById("total").textContent=money(total);
+}
+function checkout(){
+ const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();
+ const ids=Object.keys(cart);if(!ids.length)return alert("প্রথমে কার্টে পণ্য যোগ করুন।");
+ if(!name||!phone||!address)return alert("নাম, মোবাইল নম্বর ও ঠিকানা পূরণ করুন।");
+ let total=0,lines=ids.map(id=>{let p=PRODUCTS.find(x=>x.id==id),sub=p.price*cart[id];total+=sub;return `• ${p.name}: ${cart[id]} × ${p.unit} = ${money(sub)}`});
+ const msg=`নতুন EaziBazar অর্ডার%0Aনাম: ${encodeURIComponent(name)}%0Aফোন: ${encodeURIComponent(phone)}%0Aঠিকানা: ${encodeURIComponent(address)}%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0ামোট: ${encodeURIComponent(money(total))}%0Aপেমেন্ট: COD / UPI (দোকানের সঙ্গে নিশ্চিত করুন)`;
+ window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`,"_blank");
+}
+function setLink(id,url){const a=document.getElementById(id);if(url){a.href=url;a.style.display="inline-block"}else{a.style.display="none"}}
+setLink("messengerLink",CONFIG.messenger);setLink("facebookLink",CONFIG.facebook);setLink("instagramLink",CONFIG.instagram);setLink("telegramLink",CONFIG.telegram);setLink("youtubeLink",CONFIG.youtube);
+if(CONFIG.youtubeVideoId){document.getElementById("videoBox").innerHTML=`<iframe width="100%" height="315" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.youtubeVideoId)}" title="EaziBazar video" frameborder="0" allowfullscreen></iframe>`}
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();renderCart();
+</script>
+</body></html>
